@@ -2795,6 +2795,141 @@ runway-section.rw {
 .dept-foot a { color: var(--blc-blue); }
 .dept-foot a:hover { color: var(--blc-red); }
 
+/* Standalone 3D Soft-Touch BLC Denim Crest Section (#denim-emblem) */
+#denim-emblem {
+  background: radial-gradient(ellipse 80% 70% at 32% 50%, #19242f 0%, #0d1117 100%);
+  color: #f4f1ea;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  padding: 68px clamp(18px, 4vw, 48px);
+}
+.denim-emblem-grid {
+  max-width: 1380px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+}
+.denim-stage-wrap {
+  position: relative;
+  width: 100%;
+  height: clamp(350px, 46vw, 480px);
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: radial-gradient(circle at 50% 48%, rgba(4, 94, 132, 0.24) 0%, rgba(11, 14, 19, 0.96) 76%);
+  box-shadow: 0 32px 64px -26px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.denim-stage-wrap:active { cursor: grabbing; }
+#denimLogoCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.denim-hud-top,
+.denim-hud-bottom {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+.denim-hud-top { top: 16px; flex-wrap: wrap; }
+.denim-hud-bottom { bottom: 16px; flex-wrap: wrap; }
+.denim-pill {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(12, 16, 22, 0.72);
+  backdrop-filter: blur(8px);
+  color: #f4f1ea;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background .2s, border-color .2s;
+}
+.denim-pill:hover { background: rgba(4, 94, 132, 0.55); border-color: rgba(255, 255, 255, 0.36); }
+.denim-pill.is-active { background: #045e84; border-color: #6bc4eb; color: #ffffff; }
+.denim-meter {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+.denim-meter i {
+  display: block;
+  width: 2.5px;
+  height: 3px;
+  border-radius: 2px;
+  background: #87d4f5;
+  transition: height .06s linear;
+}
+.denim-hint-text {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: rgba(244, 241, 234, 0.72);
+  background: rgba(12, 16, 22, 0.65);
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.denim-emblem-info .sec-kicker { color: #87d4f5; }
+.denim-emblem-info .sec-title { color: #ffffff; }
+.denim-emblem-info .sec-desc { color: rgba(244, 241, 234, 0.78); margin-top: 14px; }
+.denim-specs {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.denim-spec-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 14px;
+  padding: 15px 16px;
+}
+.denim-spec-card strong {
+  display: block;
+  font-size: 12.5px;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+.denim-spec-card span {
+  font-size: 12px;
+  line-height: 1.5;
+  color: rgba(244, 241, 234, 0.72);
+}
+.denim-action-row {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.denim-status-readout {
+  font-size: 11.5px;
+  color: #87d4f5;
+  letter-spacing: 0.04em;
+}
+@media (max-width: 960px) {
+  .denim-emblem-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .denim-specs { grid-template-columns: 1fr; }
+}
+
 /* Heritage Section (#heritage) */
 #heritage { background: var(--blc-ivory); border-bottom: 1px solid var(--blc-line); padding: 68px clamp(18px, 4vw, 48px); }
 .heritage-grid { max-width: 1380px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: center; }
@@ -3021,6 +3156,7 @@ runway-section.rw {
     <a href="#runway-showcase">Try the Look</a>
     <a href="#rail-showcase">3D Atelier Rail</a>
     <a href="#collections">Catalog</a>
+    <a href="#denim-emblem">3D Denim Crest</a>
     <a href="#outlets">12 Outlets</a>
     <a href="#enquiry">Contact</a>
   </nav>
@@ -4313,6 +4449,48 @@ runway-section.rw {
     <div class="dept-grid" id="catalogGrid"></div>
   </section>
 
+  <!-- Separate Interactive 3D Tactile Denim Crest (Separated from Hero Dress-Form) -->
+  <section id="denim-emblem" aria-label="Interactive 3D Soft Denim BLC Logo">
+    <div class="denim-emblem-grid">
+      <div class="denim-stage-wrap" id="denimLogoStage" title="Touch, rub, or drag across the soft 3D denim BLC emblem">
+        <canvas id="denimLogoCanvas" aria-label="Interactive 3D Soft-Touch Indigo Denim Bihari Lal Choudhary Logo"></canvas>
+        <div class="denim-hud-top">
+          <span class="denim-pill" style="cursor:default;">Tactile 3D Denim Crest</span>
+          <button type="button" class="denim-pill is-active" id="denimAudioBtn" aria-pressed="true">
+            <span id="denimAudioLabel">Denim Touch Sound: On</span>
+            <span class="denim-meter" id="denimAudioMeter" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          </button>
+        </div>
+        <div class="denim-hud-bottom">
+          <span class="denim-hint-text" id="denimTouchHint">Rub or press the denim patch to feel soft weave &amp; hear fabric rustle</span>
+          <button type="button" class="denim-pill" id="denimTapBtn">Tap &amp; Rub Fabric</button>
+        </div>
+      </div>
+
+      <div class="denim-emblem-info">
+        <div class="sec-kicker">03B / Signature Craft • Tactile Brand Mark</div>
+        <h2 class="sec-title">The BLC Folded Indigo Denim Patch</h2>
+        <p class="sec-desc">
+          Separated into its own tactile 3D fabric studio, our iconic folded-ribbon BLC emblem is crafted as plush, yielding 14oz indigo twill rather than a rigid metal badge. Touch, press, or slide across the stitched denim flaps and Devanagari crest to indent the soft cotton batting and hear authentic denim-weave touch acoustics.
+        </p>
+        <div class="denim-specs">
+          <div class="denim-spec-card">
+            <strong>Supple Soft-Body Cloth Physics</strong>
+            <span>60x44 spring-damped vertex mesh dimples inward gently beneath your pointer or fingertip and rebounds like padded cotton twill.</span>
+          </div>
+          <div class="denim-spec-card">
+            <strong>Live Denim Rub &amp; Tap Audio</strong>
+            <span>Real-time Web Audio twill friction &amp; muffled cloth press synthesis reacts directly to how fast and firmly you rub the fabric.</span>
+          </div>
+        </div>
+        <div class="denim-action-row">
+          <button type="button" class="denim-pill is-active" id="denimSoftModeBtn">Weave Feel: Ultra-Soft Padded Denim</button>
+          <span class="denim-status-readout" id="denimStatusReadout">Ready — touch or drag across the patch to flex &amp; listen</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Heritage Section -->
   <section id="heritage" aria-label="Our Legacy Since 1970">
     <div class="heritage-grid">
@@ -5057,6 +5235,827 @@ runway-section.rw {
           rig.rotation.y += (targetRy - rig.rotation.y) * 0.15;
           rig.rotation.x += (targetRx - rig.rotation.x) * 0.15;
         }
+        renderer.render(scene, camera);
+      }
+      animate();
+    })
+    .catch(() => {});
+})();
+</script>
+
+<!-- Standalone Three.js 3D Soft-Touch BLC Denim Crest + Procedural Denim Touch Audio -->
+<script type="module">
+(() => {
+  const stage = document.getElementById("denimLogoStage");
+  const canvas = document.getElementById("denimLogoCanvas");
+  const audioBtn = document.getElementById("denimAudioBtn");
+  const audioLabel = document.getElementById("denimAudioLabel");
+  const audioMeter = document.getElementById("denimAudioMeter");
+  const tapBtn = document.getElementById("denimTapBtn");
+  const softBtn = document.getElementById("denimSoftModeBtn");
+  const statusReadout = document.getElementById("denimStatusReadout");
+  if (!stage || !canvas) return;
+
+  // Procedural Real Denim Twill Touch & Tap Web Audio Engine
+  class DenimAudioEngine {
+    constructor() {
+      this.ctx = null;
+      this.master = null;
+      this.bodyFilter = null;
+      this.twillFilter = null;
+      this.bodyGain = null;
+      this.twillGain = null;
+      this.ribLfo = null;
+      this.ribDepth = null;
+      this.noiseBuf = null;
+      this.enabled = true;
+      this.unlocked = false;
+      this.level = 0;
+    }
+
+    ensureContext() {
+      if (this.ctx) {
+        if (this.ctx.state === "suspended") this.ctx.resume().catch(() => {});
+        this.unlocked = this.ctx.state === "running";
+        return true;
+      }
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return false;
+      const ctx = new AC();
+      this.ctx = ctx;
+
+      // 3-second natural cotton-weave pink/grain noise buffer
+      const len = Math.floor(ctx.sampleRate * 3);
+      const buf = ctx.createBuffer(2, len, ctx.sampleRate);
+      for (let ch = 0; ch < 2; ch++) {
+        const data = buf.getChannelData(ch);
+        let b0 = 0, b1 = 0, b2 = 0;
+        for (let i = 0; i < len; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.997 * b0 + white * 0.029;
+          b1 = 0.985 * b1 + white * 0.032;
+          b2 = 0.950 * b2 + white * 0.048;
+          // Blend soft cotton pink noise with micro-twill sparkle
+          const grain = (Math.sin(i * 0.085) * 0.14 + 0.86);
+          data[i] = Math.max(-1, Math.min(1, (b0 + b1 + b2 + white * 0.14) * 1.45 * grain));
+        }
+      }
+      this.noiseBuf = buf;
+
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      src.loop = true;
+
+      // Layer 1: Soft brushed cotton body friction (850 - 1550 Hz)
+      this.bodyFilter = ctx.createBiquadFilter();
+      this.bodyFilter.type = "bandpass";
+      this.bodyFilter.frequency.value = 1050;
+      this.bodyFilter.Q.value = 1.25;
+
+      this.bodyGain = ctx.createGain();
+      this.bodyGain.gain.value = 0;
+
+      // Layer 2: Diagonal denim twill rib scrape (2600 - 4200 Hz, subtly amplitude-modulated)
+      this.twillFilter = ctx.createBiquadFilter();
+      this.twillFilter.type = "bandpass";
+      this.twillFilter.frequency.value = 3150;
+      this.twillFilter.Q.value = 2.4;
+
+      this.twillGain = ctx.createGain();
+      this.twillGain.gain.value = 0;
+
+      this.ribDepth = ctx.createGain();
+      this.ribDepth.gain.value = 0;
+
+      this.ribLfo = ctx.createOscillator();
+      this.ribLfo.type = "triangle";
+      this.ribLfo.frequency.value = 24;
+      this.ribLfo.connect(this.ribDepth);
+
+      this.master = ctx.createGain();
+      this.master.gain.value = this.enabled ? 0.9 : 0;
+
+      src.connect(this.bodyFilter);
+      this.bodyFilter.connect(this.bodyGain);
+      this.bodyGain.connect(this.master);
+
+      src.connect(this.twillFilter);
+      this.twillFilter.connect(this.twillGain);
+      this.ribDepth.connect(this.twillGain.gain);
+      this.twillGain.connect(this.master);
+
+      this.master.connect(ctx.destination);
+      src.start();
+      this.ribLfo.start();
+      if (ctx.state === "suspended") ctx.resume().catch(() => {});
+      this.unlocked = true;
+      return true;
+    }
+
+    unlock() {
+      const ok = this.ensureContext();
+      if (ok && this.ctx && this.ctx.state === "suspended") {
+        this.ctx.resume().then(() => { this.unlocked = true; }).catch(() => {});
+      }
+      return ok;
+    }
+
+    setRub(speedNorm, pressing) {
+      this.level = Math.max(this.level * 0.72, Math.min(1, speedNorm * (pressing ? 1.25 : 0.92)));
+      if (!this.ctx || !this.enabled) return;
+      if (this.ctx.state === "suspended") return;
+      const now = this.ctx.currentTime;
+      const clamped = Math.max(0, Math.min(1, speedNorm));
+      const mult = pressing ? 1.45 : 0.85;
+      const bAmp = Math.min(0.42, clamped * 0.28 * mult);
+      const tAmp = Math.min(0.24, Math.pow(clamped, 1.1) * 0.16 * mult);
+
+      this.bodyFilter.frequency.setTargetAtTime(860 + clamped * 760, now, 0.035);
+      this.twillFilter.frequency.setTargetAtTime(2550 + clamped * 1650, now, 0.035);
+      this.ribLfo.frequency.setTargetAtTime(16 + clamped * 28, now, 0.04);
+      this.ribDepth.gain.setTargetAtTime(tAmp * 0.35, now, 0.035);
+
+      this.bodyGain.gain.setTargetAtTime(bAmp, now, 0.03);
+      this.twillGain.gain.setTargetAtTime(tAmp, now, 0.03);
+    }
+
+    triggerTap(intensity = 0.9) {
+      if (!this.enabled) return;
+      if (!this.unlock() || !this.ctx || !this.noiseBuf) return;
+      const ctx = this.ctx;
+      const now = ctx.currentTime;
+      this.level = Math.max(this.level, 0.85);
+
+      // Soft pillowy cotton press thump
+      const thumpSrc = ctx.createBufferSource();
+      thumpSrc.buffer = this.noiseBuf;
+      const lp = ctx.createBiquadFilter();
+      lp.type = "lowpass";
+      lp.frequency.setValueAtTime(290, now);
+      lp.frequency.exponentialRampToValueAtTime(115, now + 0.075);
+
+      const g1 = ctx.createGain();
+      g1.gain.setValueAtTime(0.001, now);
+      g1.gain.linearRampToValueAtTime(0.45 * intensity, now + 0.01);
+      g1.gain.exponentialRampToValueAtTime(0.001, now + 0.095);
+
+      thumpSrc.connect(lp);
+      lp.connect(g1);
+      g1.connect(this.master);
+      thumpSrc.start(now, Math.random() * 1.4, 0.11);
+
+      // Crisp twill surface brush transient
+      const rubSrc = ctx.createBufferSource();
+      rubSrc.buffer = this.noiseBuf;
+      const bp = ctx.createBiquadFilter();
+      bp.type = "bandpass";
+      bp.frequency.value = 1850;
+      bp.Q.value = 1.5;
+
+      const g2 = ctx.createGain();
+      g2.gain.setValueAtTime(0.001, now);
+      g2.gain.linearRampToValueAtTime(0.24 * intensity, now + 0.014);
+      g2.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+
+      rubSrc.connect(bp);
+      bp.connect(g2);
+      g2.connect(this.master);
+      rubSrc.start(now, Math.random() * 1.4, 0.16);
+    }
+  }
+
+  const audio = new DenimAudioEngine();
+
+  function syncAudioUI() {
+    if (!audioBtn || !audioLabel) return;
+    audioBtn.classList.toggle("is-active", audio.enabled);
+    audioBtn.setAttribute("aria-pressed", String(audio.enabled));
+    audioLabel.textContent = audio.enabled ? "Denim Touch Sound: On" : "Denim Touch Sound: Muted";
+  }
+
+  if (audioBtn) {
+    audioBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      audio.enabled = !audio.enabled;
+      if (audio.enabled) {
+        audio.unlock();
+        if (audio.master && audio.ctx) audio.master.gain.setTargetAtTime(0.9, audio.ctx.currentTime, 0.03);
+        audio.triggerTap(0.65);
+      } else if (audio.master && audio.ctx) {
+        audio.master.gain.setTargetAtTime(0, audio.ctx.currentTime, 0.03);
+      }
+      syncAudioUI();
+    });
+  }
+
+  let isVisible = true;
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver((entries) => {
+      isVisible = entries[0]?.isIntersecting ?? true;
+    }, { threshold: 0.05 }).observe(stage);
+  }
+
+  import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js")
+    .then((THREE) => {
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.06;
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(34, stage.clientWidth / Math.max(1, stage.clientHeight), 0.1, 50);
+      camera.position.set(0, -0.04, 5.75);
+
+      // Soft textile studio lighting (warm directional key so denim twill grain pops without glossy plastic look)
+      const hemi = new THREE.HemisphereLight(0xeef6fb, 0x26211c, 0.92);
+      scene.add(hemi);
+
+      const keyLight = new THREE.DirectionalLight(0xfff8ef, 1.65);
+      keyLight.position.set(2.8, 3.6, 4.2);
+      keyLight.castShadow = true;
+      scene.add(keyLight);
+
+      const fillLight = new THREE.DirectionalLight(0x88c5e3, 0.65);
+      fillLight.position.set(-3.4, 0.6, 2.5);
+      scene.add(fillLight);
+
+      const rimLight = new THREE.DirectionalLight(0xf6dfba, 0.72);
+      rimLight.position.set(0.2, -2.5, -3.2);
+      scene.add(rimLight);
+
+      // Shared path drawer for faithful BLC folded denim logo proportions
+      function traceLogoParts(ctx) {
+        const leftFlap = (p) => {
+          p.beginPath();
+          p.moveTo(76, 130);
+          p.lineTo(354, 100);
+          p.lineTo(368, 520);
+          p.lineTo(54, 520);
+          p.closePath();
+        };
+        const rightFlap = (p) => {
+          p.beginPath();
+          p.moveTo(610, 108);
+          p.lineTo(944, 108);
+          p.lineTo(944, 522);
+          p.lineTo(626, 522);
+          p.closePath();
+        };
+        const ribbon = (p) => {
+          p.beginPath();
+          p.moveTo(350, 96);
+          p.lineTo(614, 96);
+          p.quadraticCurveTo(638, 330, 668, 514);
+          p.quadraticCurveTo(676, 558, 634, 570);
+          p.lineTo(376, 570);
+          p.quadraticCurveTo(354, 562, 354, 518);
+          p.quadraticCurveTo(350, 310, 350, 96);
+          p.closePath();
+        };
+        const devanagariTab = (p) => {
+          p.beginPath();
+          const x = 68, y = 594, w = 886, h = 116, r = 22;
+          p.moveTo(x + r, y);
+          p.lineTo(x + w - r, y);
+          p.quadraticCurveTo(x + w, y, x + w, y + r);
+          p.lineTo(x + w, y + h - r);
+          p.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+          p.lineTo(x + r, y + h);
+          p.quadraticCurveTo(x, y + h, x, y + h - r);
+          p.lineTo(x, y + r);
+          p.quadraticCurveTo(x, y, x + r, y);
+          p.closePath();
+        };
+        return { leftFlap, rightFlap, ribbon, devanagariTab };
+      }
+
+      function drawTwillPattern(ctx, w, h, alphaBase) {
+        ctx.save();
+        ctx.strokeStyle = `rgba(210, 232, 245, ${alphaBase})`;
+        ctx.lineWidth = 1.4;
+        for (let d = -h; d < w + h; d += 5) {
+          ctx.beginPath();
+          ctx.moveTo(d, 0);
+          ctx.lineTo(d - h, h);
+          ctx.stroke();
+        }
+        ctx.strokeStyle = `rgba(3, 30, 44, ${alphaBase * 1.15})`;
+        for (let d = -h; d < w + h; d += 10) {
+          ctx.beginPath();
+          ctx.moveTo(d + 2, 0);
+          ctx.lineTo(d + 2 - h, h);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function makeDenimMaps() {
+        const W = 1024, H = 768;
+
+        // 1. Albedo Canvas (Indigo twill denim + ivory folded L ribbon + stitched borders + Devanagari crest)
+        const cAlb = document.createElement("canvas");
+        cAlb.width = W;
+        cAlb.height = H;
+        const ctx = cAlb.getContext("2d");
+        const shapes = traceLogoParts(ctx);
+
+        ctx.fillStyle = "#0b3d54";
+        ctx.fillRect(0, 0, W, H);
+
+        // Left & Right BLC Indigo Denim Flaps
+        const denimGrad = ctx.createLinearGradient(50, 95, 944, 530);
+        denimGrad.addColorStop(0, "#096a94");
+        denimGrad.addColorStop(0.5, "#045a80");
+        denimGrad.addColorStop(1, "#064968");
+
+        [shapes.leftFlap, shapes.rightFlap].forEach((fn) => {
+          ctx.save();
+          fn(ctx);
+          ctx.clip();
+          ctx.fillStyle = denimGrad;
+          ctx.fillRect(0, 0, W, H);
+          drawTwillPattern(ctx, W, H, 0.16);
+          // Subtle yarn speckles for natural 14oz washed cotton denim feel
+          for (let i = 0; i < 4200; i++) {
+            const rx = Math.random() * W;
+            const ry = Math.random() * 540;
+            ctx.fillStyle = i % 3 === 0 ? "rgba(255,255,255,0.06)" : "rgba(2,22,34,0.1)";
+            ctx.fillRect(rx, ry, 2.2, 1.4);
+          }
+          ctx.restore();
+        });
+
+        // Contrast dashed top-stitching along left flap
+        ctx.save();
+        ctx.strokeStyle = "rgba(247, 245, 240, 0.94)";
+        ctx.lineWidth = 4.2;
+        ctx.setLineDash([12, 8]);
+        ctx.beginPath();
+        ctx.moveTo(352, 120);
+        ctx.lineTo(94, 146);
+        ctx.lineTo(74, 500);
+        ctx.lineTo(354, 500);
+        ctx.stroke();
+
+        // Dashed top-stitching along right flap
+        ctx.beginPath();
+        ctx.moveTo(626, 126);
+        ctx.lineTo(924, 126);
+        ctx.lineTo(924, 502);
+        ctx.lineTo(632, 502);
+        ctx.stroke();
+        ctx.restore();
+
+        // Bold embroidered white B & C letters
+        ctx.save();
+        ctx.fillStyle = "#f4f2ec";
+        ctx.shadowColor = "rgba(0, 18, 28, 0.45)";
+        ctx.shadowBlur = 8;
+        ctx.font = "700 220px Inter, Arial, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("B", 220, 326);
+        ctx.fillText("C", 792, 326);
+        ctx.restore();
+
+        // Center Folded Ivory Cotton Ribbon ("L") with curved fold shadow
+        ctx.save();
+        shapes.ribbon(ctx);
+        ctx.clip();
+        const ribGrad = ctx.createLinearGradient(350, 96, 668, 570);
+        ribGrad.addColorStop(0, "#f5f2eb");
+        ribGrad.addColorStop(0.55, "#eeebe2");
+        ribGrad.addColorStop(1, "#e2ddd2");
+        ctx.fillStyle = ribGrad;
+        ctx.fillRect(340, 88, 345, 492);
+
+        // Fine natural cotton canvas cross-weave on ribbon
+        ctx.strokeStyle = "rgba(130, 122, 110, 0.14)";
+        ctx.lineWidth = 1;
+        for (let y = 90; y < 580; y += 3) {
+          ctx.beginPath();
+          ctx.moveTo(345, y);
+          ctx.lineTo(680, y);
+          ctx.stroke();
+        }
+
+        // Authentic curved dark inner fold shadow along left seam (matching logo.png!)
+        ctx.fillStyle = "#161719";
+        ctx.beginPath();
+        ctx.moveTo(354, 102);
+        ctx.quadraticCurveTo(405, 345, 382, 566);
+        ctx.lineTo(354, 566);
+        ctx.closePath();
+        ctx.fill();
+
+        // Bold charcoal "L" angled subtly with ribbon curve
+        ctx.save();
+        ctx.translate(514, 336);
+        ctx.rotate(-0.045);
+        ctx.fillStyle = "#161719";
+        ctx.font = "700 232px Inter, Arial, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("L", 0, 0);
+        ctx.restore();
+        ctx.restore();
+
+        // Ribbon crisp blue stitched edge outline
+        ctx.save();
+        shapes.ribbon(ctx);
+        ctx.strokeStyle = "#045a80";
+        ctx.lineWidth = 5;
+        ctx.stroke();
+        ctx.restore();
+
+        // Soft woven linen felt strip carrying Crimson Devanagari "बिहारी लाल चौधरी"
+        ctx.save();
+        shapes.devanagariTab(ctx);
+        ctx.clip();
+        ctx.fillStyle = "#ebe6dc";
+        ctx.fillRect(68, 594, 886, 116);
+        drawTwillPattern(ctx, W, H, 0.06);
+        ctx.strokeStyle = "rgba(4, 90, 128, 0.35)";
+        ctx.lineWidth = 3;
+        ctx.setLineDash([8, 6]);
+        ctx.strokeRect(78, 603, 866, 98);
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = "#b3121b";
+        ctx.font = '700 84px "Noto Sans Devanagari", Inter, sans-serif';
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("बिहारी लाल चौधरी", 512, 654);
+        ctx.restore();
+
+        // 2. Alpha Cutout Mask (exact silhouette of flaps + folded ribbon + lower linen tab)
+        const cAlpha = document.createElement("canvas");
+        cAlpha.width = W;
+        cAlpha.height = H;
+        const aCtx = cAlpha.getContext("2d");
+        const aShapes = traceLogoParts(aCtx);
+        aCtx.fillStyle = "#000000";
+        aCtx.fillRect(0, 0, W, H);
+        aCtx.fillStyle = "#ffffff";
+        [aShapes.leftFlap, aShapes.rightFlap, aShapes.ribbon, aShapes.devanagariTab].forEach((fn) => {
+          fn(aCtx);
+          aCtx.fill();
+        });
+
+        // 3. Soft Woven Denim Bump / Twill Map
+        const cBump = document.createElement("canvas");
+        cBump.width = W;
+        cBump.height = H;
+        const bCtx = cBump.getContext("2d");
+        bCtx.fillStyle = "#707070";
+        bCtx.fillRect(0, 0, W, H);
+        // Diagonal 2x1 denim twill weave ridges
+        bCtx.strokeStyle = "#a6a6a6";
+        bCtx.lineWidth = 2.2;
+        for (let d = -H; d < W + H; d += 6) {
+          bCtx.beginPath();
+          bCtx.moveTo(d, 0);
+          bCtx.lineTo(d - H, H);
+          bCtx.stroke();
+        }
+        // Raised stitch tracks & embroidery in bump height
+        bCtx.strokeStyle = "#ededed";
+        bCtx.lineWidth = 4.5;
+        bCtx.setLineDash([12, 8]);
+        bCtx.beginPath();
+        bCtx.moveTo(352, 120);
+        bCtx.lineTo(94, 146);
+        bCtx.lineTo(74, 500);
+        bCtx.lineTo(354, 500);
+        bCtx.stroke();
+        bCtx.beginPath();
+        bCtx.moveTo(626, 126);
+        bCtx.lineTo(924, 126);
+        bCtx.lineTo(924, 502);
+        bCtx.lineTo(632, 502);
+        bCtx.stroke();
+        bCtx.setLineDash([]);
+        bCtx.fillStyle = "#f2f2f2";
+        bCtx.font = "700 220px Inter, Arial, sans-serif";
+        bCtx.textAlign = "center";
+        bCtx.textBaseline = "middle";
+        bCtx.fillText("B", 220, 326);
+        bCtx.fillText("C", 792, 326);
+        bCtx.font = '700 84px "Noto Sans Devanagari", Inter, sans-serif';
+        bCtx.fillText("बिहारी लाल चौधरी", 512, 654);
+
+        const texAlb = new THREE.CanvasTexture(cAlb);
+        texAlb.colorSpace = THREE.SRGBColorSpace;
+        texAlb.anisotropy = 4;
+        const texAlpha = new THREE.CanvasTexture(cAlpha);
+        const texBump = new THREE.CanvasTexture(cBump);
+        texBump.anisotropy = 4;
+        return { texAlb, texAlpha, texBump };
+      }
+
+      const { texAlb, texAlpha, texBump } = makeDenimMaps();
+
+      // Build Subdivided Soft Quilted Patch Geometry (Front + Soft Cotton Backing)
+      const W_3D = 4.15;
+      const H_3D = 3.11;
+      const SEGS_X = 60;
+      const SEGS_Y = 44;
+
+      const frontGeo = new THREE.PlaneGeometry(W_3D, H_3D, SEGS_X, SEGS_Y);
+      const backGeo = new THREE.PlaneGeometry(W_3D, H_3D, SEGS_X, SEGS_Y);
+
+      const posF = frontGeo.attributes.position;
+      const posB = backGeo.attributes.position;
+      const uvF = frontGeo.attributes.uv;
+      const count = posF.count;
+
+      const restZF = new Float32Array(count);
+      const restZB = new Float32Array(count);
+      const disp = new Float32Array(count);
+      const vel = new Float32Array(count);
+
+      // Bake genuine 3D pillowy cloth fullness + folded central L ribbon arch
+      for (let i = 0; i < count; i++) {
+        const u = uvF.getX(i); // 0 -> 1 left to right
+        const v = uvF.getY(i); // 0 -> 1 bottom to top (canvas y = 1 - v)
+
+        // Quilted soft pillow swell across flaps
+        const flapPuff = Math.sin(Math.min(1, Math.max(0, (v - 0.25) / 0.68)) * Math.PI) * 0.11;
+        // Raised arched fold along the central L woven ribbon (u ~ 0.35 -> 0.64, v ~ 0.24 -> 0.88)
+        const inRibU = Math.max(0, 1 - Math.abs((u - 0.495) / 0.155));
+        const ribCurve = Math.pow(inRibU, 1.35) * Math.sin(Math.min(1, Math.max(0, (v - 0.24) / 0.66)) * Math.PI) * 0.22;
+        // Subtle lower embroidered linen strip bulge
+        const tabPuff = v < 0.24 ? Math.sin(Math.min(1, Math.max(0, v / 0.24)) * Math.PI) * 0.08 : 0;
+
+        const zFront = flapPuff + ribCurve + tabPuff;
+        const zBack = -0.14 - flapPuff * 0.45;
+        restZF[i] = zFront;
+        restZB[i] = zBack;
+        posF.setZ(i, zFront);
+        posB.setZ(i, zBack);
+      }
+      frontGeo.computeVertexNormals();
+      backGeo.computeVertexNormals();
+
+      // Matte woven textile materials (soft sheen, zero glossy plastic)
+      const frontMat = new THREE.MeshPhysicalMaterial({
+        map: texAlb,
+        alphaMap: texAlpha,
+        alphaTest: 0.46,
+        bumpMap: texBump,
+        bumpScale: 0.048,
+        roughness: 0.94,
+        metalness: 0.0,
+        sheen: 0.85,
+        sheenRoughness: 0.92,
+        sheenColor: new THREE.Color(0x7cc3e2),
+        side: THREE.FrontSide
+      });
+
+      const backMat = new THREE.MeshPhysicalMaterial({
+        color: new THREE.Color(0x133346),
+        alphaMap: texAlpha,
+        alphaTest: 0.46,
+        bumpMap: texBump,
+        bumpScale: 0.032,
+        roughness: 0.96,
+        metalness: 0.0,
+        sheen: 0.55,
+        sheenColor: new THREE.Color(0x4b7c96),
+        side: THREE.BackSide
+      });
+
+      const rig = new THREE.Group();
+      const frontMesh = new THREE.Mesh(frontGeo, frontMat);
+      const backMesh = new THREE.Mesh(backGeo, backMat);
+      frontMesh.castShadow = true;
+      frontMesh.receiveShadow = true;
+      rig.add(frontMesh, backMesh);
+      scene.add(rig);
+
+      // Soft Cushion Modes
+      const FEEL_MODES = [
+        { label: "Weave Feel: Ultra-Soft Padded Denim", stiffness: 0.052, damp: 0.85, radius: 0.72, hoverDepth: -0.15, pressDepth: -0.34 },
+        { label: "Weave Feel: Broken-In Vintage Soft", stiffness: 0.038, damp: 0.88, radius: 0.82, hoverDepth: -0.19, pressDepth: -0.40 },
+        { label: "Weave Feel: 14oz Raw Selvedge", stiffness: 0.095, damp: 0.80, radius: 0.58, hoverDepth: -0.10, pressDepth: -0.24 }
+      ];
+      let feelIdx = 0;
+      if (softBtn) {
+        softBtn.addEventListener("click", () => {
+          feelIdx = (feelIdx + 1) % FEEL_MODES.length;
+          softBtn.textContent = FEEL_MODES[feelIdx].label;
+          audio.triggerTap(0.7);
+          deformAtPoint(0, 0.1, -0.28, 0.75);
+        });
+      }
+
+      // Soft Cloth Point Impulse Helper
+      function deformAtPoint(lx, ly, depth, radius) {
+        const r2 = radius * radius * 2;
+        for (let i = 0; i < count; i++) {
+          const vx = posF.getX(i);
+          const vy = posF.getY(i);
+          const d2 = (vx - lx) * (vx - lx) + (vy - ly) * (vy - ly);
+          if (d2 < r2 * 2.2) {
+            const w = Math.exp(-d2 / r2);
+            disp[i] = Math.max(-0.46, Math.min(0.24, disp[i] + depth * w));
+            vel[i] += depth * 0.06 * w;
+          }
+        }
+      }
+
+      // Raycasting + Touch/Hover Physics
+      const raycaster = new THREE.Raycaster();
+      const pointerNdc = new THREE.Vector2();
+      let isHovering = false;
+      let isPressing = false;
+      let hitLocal = null;
+      let prevX = null, prevY = null;
+      let lastMoveTime = 0;
+      let targetTiltX = 0, targetTiltY = -0.12;
+      let rigTiltX = 0, rigTiltY = -0.12;
+
+      function updateHit(clientX, clientY, allowRubAudio) {
+        const rect = stage.getBoundingClientRect();
+        const nx = ((clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1;
+        const ny = -((clientY - rect.top) / Math.max(1, rect.height)) * 2 + 1;
+        pointerNdc.set(nx, ny);
+
+        // Gentle spring-tilt toward finger (never stiff/hard)
+        targetTiltY = nx * (isPressing ? 0.36 : 0.22);
+        targetTiltX = -ny * (isPressing ? 0.24 : 0.14);
+
+        raycaster.setFromCamera(pointerNdc, camera);
+        const hits = raycaster.intersectObject(frontMesh, false);
+        if (hits.length) {
+          const localPt = rig.worldToLocal(hits[0].point.clone());
+          hitLocal = localPt;
+          const mode = FEEL_MODES[feelIdx];
+          deformAtPoint(localPt.x, localPt.y, isPressing ? mode.pressDepth * 0.24 : mode.hoverDepth * 0.18, mode.radius);
+
+          if (allowRubAudio && prevX !== null) {
+            const dx = clientX - prevX;
+            const dy = clientY - prevY;
+            const dt = Math.max(8, performance.now() - lastMoveTime);
+            const speed = Math.hypot(dx, dy) / dt; // px/ms
+            const speedNorm = Math.min(1, speed * 0.65);
+            audio.setRub(speedNorm, isPressing);
+            if (statusReadout && speedNorm > 0.08) {
+              statusReadout.textContent = isPressing
+                ? "Pressing & rubbing indigo twill weave — soft cushion flex"
+                : "Brushing diagonal cotton twill — gentle cloth yield";
+            }
+          }
+        } else {
+          hitLocal = null;
+          audio.setRub(0, false);
+        }
+        prevX = clientX;
+        prevY = clientY;
+        lastMoveTime = performance.now();
+      }
+
+      stage.addEventListener("pointerenter", () => { isHovering = true; });
+      stage.addEventListener("pointerdown", (e) => {
+        isHovering = true;
+        isPressing = true;
+        audio.unlock();
+        audio.triggerTap(0.95);
+        updateHit(e.clientX, e.clientY, false);
+        if (hitLocal) {
+          const mode = FEEL_MODES[feelIdx];
+          deformAtPoint(hitLocal.x, hitLocal.y, mode.pressDepth * 0.55, mode.radius);
+        }
+      });
+      stage.addEventListener("pointermove", (e) => {
+        isHovering = true;
+        updateHit(e.clientX, e.clientY, true);
+      });
+      window.addEventListener("pointerup", () => {
+        isPressing = false;
+        audio.setRub(0, false);
+      });
+      stage.addEventListener("pointerleave", () => {
+        isHovering = false;
+        isPressing = false;
+        hitLocal = null;
+        prevX = null;
+        prevY = null;
+        targetTiltX = 0;
+        targetTiltY = -0.12;
+        audio.setRub(0, false);
+      });
+
+      if (tapBtn) {
+        tapBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          audio.unlock();
+          audio.triggerTap(1.0);
+          audio.setRub(0.78, true);
+          setTimeout(() => audio.setRub(0, false), 260);
+          const mode = FEEL_MODES[feelIdx];
+          deformAtPoint(-0.12 + (Math.random() - 0.5) * 0.9, (Math.random() - 0.5) * 0.5, mode.pressDepth * 0.95, mode.radius * 1.1);
+          if (statusReadout) statusReadout.textContent = "Tactile denim press & twill rub triggered!";
+        });
+      }
+
+      // Expose clean inspection hook for automated verification
+      window.__blcDenimCrest = {
+        getStats: () => ({
+          vertexCount: count,
+          audioEnabled: audio.enabled,
+          audioUnlocked: audio.unlocked,
+          maxDisp: Math.max(...disp.map(Math.abs)),
+          feelMode: FEEL_MODES[feelIdx].label
+        }),
+        simulateTouch: () => {
+          audio.unlock();
+          audio.triggerTap(0.9);
+          deformAtPoint(0, 0.1, -0.34, 0.72);
+        }
+      };
+
+      function resize() {
+        const w = stage.clientWidth || 520;
+        const h = stage.clientHeight || 420;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / Math.max(1, h);
+        camera.updateProjectionMatrix();
+        renderer.render(scene, camera);
+      }
+      resize();
+      window.addEventListener("resize", resize);
+      if ("ResizeObserver" in window) {
+        new ResizeObserver(() => resize()).observe(stage);
+      }
+
+      const meterBars = audioMeter ? Array.from(audioMeter.querySelectorAll("i")) : [];
+      const clock = new THREE.Clock();
+
+      function animate() {
+        requestAnimationFrame(animate);
+        if (!isVisible) return;
+
+        const t = clock.getElapsedTime();
+        const mode = FEEL_MODES[feelIdx];
+
+        // Decay rub audio cleanly when pointer stops moving
+        if (performance.now() - lastMoveTime > 90) {
+          audio.setRub(0, false);
+        }
+
+        // Animate audio meter bars
+        audio.level *= 0.88;
+        if (meterBars.length) {
+          meterBars.forEach((bar, idx) => {
+            const h = audio.enabled
+              ? Math.max(3, Math.min(12, 3 + audio.level * (7 + idx * 1.8) + (audio.level > 0.05 ? Math.sin(t * 22 + idx) * 2.5 : 0)))
+              : 2;
+            bar.style.height = `${h.toFixed(1)}px`;
+          });
+        }
+
+        // Gentle breathing cloth drift + spring-damper deformation update
+        const floatY = Math.sin(t * 0.85) * 0.04;
+        const autoSway = isHovering ? 0 : Math.sin(t * 0.55) * 0.16;
+        rigTiltY += ((targetTiltY + autoSway) - rigTiltY) * 0.065;
+        rigTiltX += (targetTiltX - rigTiltX) * 0.065;
+        rig.rotation.y = rigTiltY;
+        rig.rotation.x = rigTiltX;
+        rig.position.y = 0.08 + floatY;
+
+        let maxMotion = 0;
+        const stride = SEGS_X + 1;
+        for (let i = 0; i < count; i++) {
+          // Soft 4-neighbor cloth tension coupling
+          let neighborAvg = disp[i];
+          let nCount = 1;
+          if (i % stride > 0) { neighborAvg += disp[i - 1]; nCount++; }
+          if (i % stride < SEGS_X) { neighborAvg += disp[i + 1]; nCount++; }
+          if (i - stride >= 0) { neighborAvg += disp[i - stride]; nCount++; }
+          if (i + stride < count) { neighborAvg += disp[i + stride]; nCount++; }
+          neighborAvg /= nCount;
+
+          const springForce = -mode.stiffness * disp[i] + 0.032 * (neighborAvg - disp[i]);
+          vel[i] = (vel[i] + springForce) * mode.damp;
+          disp[i] += vel[i];
+
+          const m = Math.abs(disp[i]) + Math.abs(vel[i]);
+          if (m > maxMotion) maxMotion = m;
+
+          posF.setZ(i, restZF[i] + disp[i]);
+          posB.setZ(i, restZB[i] + disp[i] * 0.65);
+        }
+
+        if (maxMotion > 0.00025) {
+          posF.needsUpdate = true;
+          posB.needsUpdate = true;
+          frontGeo.computeVertexNormals();
+          backGeo.computeVertexNormals();
+        }
+
         renderer.render(scene, camera);
       }
       animate();
