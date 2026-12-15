@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0b0c">
+<title>Showroom Staff Desk — Bihari Lal Choudhary</title>
+<meta name="description" content="Internal staff dashboard for Bihari Lal Choudhary (BLC Impex Pvt. Ltd.) to manage bridal/wholesale enquiries, Styling Bag shortlist codes, and outlet statuses.">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="icon" type="image/png" sizes="256x256" href="./favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  --blc-blue: #045e84;
+  --blc-red: #b3121b;
+  --blc-ink: #151413;
+  --blc-muted: #5d5953;
+  --blc-ivory: #f8f6f2;
+  --blc-line: #e4e1db;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-family: Inter, "Helvetica Neue", Arial, sans-serif; color: var(--blc-ink); background: var(--blc-ivory); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+button, input, select { font: inherit; }
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: 76px;
+  padding: 0 clamp(16px, 3vw, 40px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--blc-line);
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand img { height: 40px; width: auto; display: block; }
+.brand-name { font-weight: 700; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; }
+.brand-sub { display: block; font-size: 10px; letter-spacing: 0.14em; color: var(--blc-red); font-weight: 600; }
+.pill-link {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--blc-ink);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+}
+main { max-width: 1280px; margin: 0 auto; padding: 36px clamp(16px, 3vw, 40px) 72px; display: flex; flex-direction: column; gap: 28px; }
+.card { background: #ffffff; border: 1px solid var(--blc-line); border-radius: 18px; padding: 24px; }
+h1, h2 { margin: 0; font-family: "Instrument Serif", Georgia, serif; font-weight: 400; }
+h1 { font-size: clamp(32px, 4vw, 46px); }
+h2 { font-size: 28px; margin-bottom: 14px; }
+.sub { margin: 8px 0 0; font-size: 13px; color: var(--blc-muted); line-height: 1.5; }
+.auth-row { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.auth-row input { height: 42px; padding: 0 14px; border-radius: 10px; border: 1px solid #cfc9bf; min-width: 260px; background: var(--blc-ivory); }
+.btn { height: 42px; padding: 0 20px; border-radius: 999px; border: 0; background: var(--blc-blue); color: #ffffff; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
+.btn:hover { background: #034866; }
+.status-msg { font-size: 13px; font-weight: 600; color: var(--blc-blue); }
+.status-msg.err { color: var(--blc-red); }
+.stats-bar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.stat-box { background: var(--blc-ivory); border: 1px solid var(--blc-line); border-radius: 14px; padding: 18px; }
+.stat-box strong { font-family: "Instrument Serif", Georgia, serif; font-size: 36px; font-weight: 400; display: block; }
+.stat-box span { font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--blc-muted); }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--blc-line); vertical-align: top; }
+th { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blc-muted); }
+.sel { padding: 6px 10px; border-radius: 8px; border: 1px solid #cfc9bf; background: #ffffff; font-size: 12px; }
+@media (max-width: 700px) { .stats-bar { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a href="./index.html" class="brand">
+    <img src="./logo.png" width="520" height="384" alt="Bihari Lal Choudhary">
+    <div>
+      <div class="brand-name">Bihari Lal Choudhary — Staff Desk</div>
+      <span class="brand-sub">Est. 1970 • Backend Management</span>
+    </div>
+  </a>
+  <a href="./index.html" class="pill-link">Back to Storefront</a>
+</header>
+
+<main>
+  <section class="card">
+    <h1>Showroom &amp; Enquiry Desk</h1>
+    <p class="sub">Connect to the BLC Node + SQLite API backend to review Bridal/Wholesale enquiries, look up Styling Bag shortlist codes, and inspect outlet records. For local development, use the configured <code>BLC_ADMIN_KEY</code> (default local key: <code>blc-dhanbad-1970</code>).</p>
+    <div class="auth-row">
+      <input type="text" id="apiBaseInput" placeholder="API Base URL (leave empty for same origin)">
+      <input type="password" id="adminKeyInput" placeholder="Staff Admin Key" value="blc-dhanbad-1970">
+      <button type="button" class="btn" id="loadAdminBtn">Connect &amp; Load Records</button>
+      <span class="status-msg" id="adminStatus" role="status"></span>
+    </div>
+  </section>
+
+  <section class="stats-bar" id="statsBar" hidden>
+    <div class="stat-box"><strong id="cntEnq">0</strong><span>Submitted Enquiries</span></div>
+    <div class="stat-box"><strong id="cntBag">0</strong><span>Saved Shortlist Codes</span></div>
+    <div class="stat-box"><strong id="cntOut">12</strong><span>Active Jharkhand Outlets</span></div>
+  </section>
+
+  <section class="card" id="enqCard" hidden>
+    <h2>Recent Bridal, Wholesale &amp; Stock Enquiries</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Reference</th><th>Customer</th><th>Outlet</th><th>Message</th><th>Status</th></tr>
+        </thead>
+        <tbody id="enqBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" id="bagCard" hidden>
+    <h2>Saved Customer Styling Bag Shortlists</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Share Code</th><th>Customer / Outlet</th><th>Pieces</th><th>Subtotal</th><th>Created</th></tr>
+        </thead>
+        <tbody id="bagBody"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const apiBaseInput = document.getElementById("apiBaseInput");
+  const keyInput = document.getElementById("adminKeyInput");
+  const loadBtn = document.getElementById("loadAdminBtn");
+  const statusEl = document.getElementById("adminStatus");
+
+  const storedBase = localStorage.getItem("blc-api-base") || "";
+  if (storedBase) apiBaseInput.value = storedBase;
+
+  function getBase() {
+    const raw = apiBaseInput.value.trim().replace(/\/$/, "");
+    if (raw) return raw;
+    return "";
+  }
+
+  async function loadOverview() {
+    const base = getBase();
+    const key = keyInput.value.trim();
+    statusEl.className = "status-msg";
+    statusEl.textContent = "Loading records...";
+    try {
+      const res = await fetch(`${base}/api/admin/overview`, {
+        headers: { "X-Admin-Key": key }
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Unable to authorize");
+      if (base) localStorage.setItem("blc-api-base", base);
+
+      document.getElementById("statsBar").hidden = false;
+      document.getElementById("enqCard").hidden = false;
+      document.getElementById("bagCard").hidden = false;
+      document.getElementById("cntEnq").textContent = String(data.enquiries.length);
+      document.getElementById("cntBag").textContent = String(data.shortlists.length);
+      document.getElementById("cntOut").textContent = String(data.outlets.length);
+
+      const enqBody = document.getElementById("enqBody");
+      enqBody.innerHTML = "";
+      if (!data.enquiries.length) {
+        enqBody.innerHTML = '<tr><td colspan="5">No enquiries submitted yet.</td></tr>';
+      } else {
+        data.enquiries.forEach((e) => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td><strong>${e.ref_code}</strong><br><small>${new Date(e.created_at).toLocaleString("en-IN")}</small></td>
+            <td>${e.name}<br><small>${e.phone}${e.email ? " · " + e.email : ""}</small></td>
+            <td>${e.outlet}</td>
+            <td>${e.message}</td>
+            <td></td>
+          `;
+          const sel = document.createElement("select");
+          sel.className = "sel";
+          ["Pending", "Contacted", "Resolved"].forEach((st) => {
+            const opt = document.createElement("option");
+            opt.value = st;
+            opt.textContent = st;
+            if (st === e.status) opt.selected = true;
+            sel.appendChild(opt);
+          });
+          sel.addEventListener("change", async () => {
+            await fetch(`${base}/api/admin/enquiries/${e.id}`, {
+              method: "PATCH",
+              headers: { "Content-Type": "application/json", "X-Admin-Key": key },
+              body: JSON.stringify({ status: sel.value })
+            });
+            statusEl.textContent = `Updated ${e.ref_code} -> ${sel.value}`;
+          });
+          tr.lastElementChild.appendChild(sel);
+          enqBody.appendChild(tr);
+        });
+      }
+
+      const bagBody = document.getElementById("bagBody");
+      bagBody.innerHTML = "";
+      if (!data.shortlists.length) {
+        bagBody.innerHTML = '<tr><td colspan="5">No Styling Bag shortlists saved yet.</td></tr>';
+      } else {
+        data.shortlists.forEach((s) => {
+          const tr = document.createElement("tr");
+          const itemList = s.items.map((i) => `${i.name} (${i.size}) x${i.quantity}`).join(", ");
+          tr.innerHTML = `
+            <td><strong>${s.share_code}</strong></td>
+            <td>${s.customer_name || "Guest"} ${s.customer_phone ? "(" + s.customer_phone + ")" : ""}<br><small>${s.preferred_outlet}</small></td>
+            <td>${itemList}</td>
+            <td>₹${Number(s.subtotal_inr).toLocaleString("en-IN")}</td>
+            <td>${new Date(s.created_at).toLocaleString("en-IN")}</td>
+          `;
+          bagBody.appendChild(tr);
+        });
+      }
+      statusEl.textContent = "Connected cleanly.";
+    } catch (err) {
+      statusEl.className = "status-msg err";
+      statusEl.textContent = err.message || "Backend unavailable at this origin.";
+    }
+  }
+
+  loadBtn.addEventListener("click", loadOverview);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "bihari-lal-choudhary-official",
+  "version": "1.0.0",
+  "description": "Bihari Lal Choudhary (BLC Impex Pvt. Ltd.) flagship storefront and SQLite REST API backend.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "author": "Biharilal Choudhary Impex Pvt. Ltd.",
+  "license": "MIT"
+}

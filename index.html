@@ -1905,6 +1905,49 @@ runway-section.rw {
   cursor: not-allowed;
 }
 
+.bag-cloud-box {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #e4ddd0;
+  display: grid;
+  gap: 8px;
+}
+.bag-cloud-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.bag-cloud-box input,
+.bag-cloud-box select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d5cebe;
+  font-family: inherit;
+  font-size: 12.5px;
+  background: #fdfbf7;
+  color: #151413;
+}
+#saveCloudBag {
+  background: #8c2220;
+  color: #fff;
+  border: 0;
+  padding: 13px 16px;
+  width: 100%;
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: .04em;
+}
+#saveCloudBag:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+#bagShareResult {
+  font-size: 12.5px;
+  color: #164830;
+  min-height: 18px;
+  line-height: 1.45;
+}
 #bag-status {
   position: fixed;
   bottom: 24px;
@@ -4383,7 +4426,7 @@ runway-section.rw {
           <textarea id="eqMsg" required placeholder="Mention outfit name, size, bridal date, or wholesale requirement..."></textarea>
         </div>
         <div class="full">
-          <button type="submit" class="btn-dark" style="width:100%;">Prepare Direct Email Enquiry</button>
+          <button type="submit" class="btn-dark" style="width:100%;">Submit Store Enquiry</button>
           <div class="enquiry-status" id="enquiryStatus" role="status" aria-live="polite"></div>
         </div>
       </form>
@@ -4425,6 +4468,7 @@ runway-section.rw {
         <li><a href="./privacy.html">Privacy Policy</a></li>
         <li><a href="./terms.html">Terms &amp; Conditions</a></li>
         <li><a href="./cookies.html">Cookie &amp; Storage Policy</a></li>
+        <li><a href="./admin.html">Staff Desk</a></li>
         <li><button type="button" id="openCookiePrefs" style="background:none;border:0;padding:0;cursor:pointer;">Cookie Preferences</button></li>
       </ul>
     </div>
@@ -4444,6 +4488,7 @@ runway-section.rw {
       <a href="./privacy.html">Privacy Policy</a>
       <a href="./terms.html">Terms &amp; Conditions</a>
       <a href="./cookies.html">Cookie Policy</a>
+      <a href="./admin.html">Staff Desk</a>
       <span>Est. 1970 • Jharkhand</span>
     </div>
   </div>
@@ -4469,6 +4514,22 @@ runway-section.rw {
   <div id="bag-items"></div>
   <p id="bag-total"></p>
   <button type="button" id="export-bag">Download outfit shortlist</button>
+  <div class="bag-cloud-box" id="bagCloudBox">
+    <div class="bag-cloud-grid">
+      <input id="bagCustName" type="text" placeholder="Your name (optional)">
+      <input id="bagCustPhone" type="tel" placeholder="Phone (optional)">
+    </div>
+    <select id="bagOutlet" aria-label="Preferred pickup outlet">
+      <option value="Shree Choudhary Emporium — Bank More">Shree Choudhary Emporium — Bank More</option>
+      <option value="The Family Shop — Bank More">The Family Shop — Bank More</option>
+      <option value="BLC Associates — Hirapur">BLC Associates — Hirapur</option>
+      <option value="Choudhary Bazar — Bartand">Choudhary Bazar — Bartand</option>
+      <option value="BLC Fashion World — Chas Bokaro">BLC Fashion World — Chas Bokaro</option>
+      <option value="Impex Ranchi — Ratu Road">Impex Ranchi — Ratu Road</option>
+    </select>
+    <button type="button" id="saveCloudBag">Save to BLC Server &amp; Get Pickup Code</button>
+    <div id="bagShareResult" role="status" aria-live="polite"></div>
+  </div>
 </dialog>
 
 <div id="bag-status" role="status" aria-live="polite"></div>
@@ -5066,12 +5127,15 @@ runway-section.rw {
 
     function load() {
       try {
+        const cat = getCatalog();
         const raw = localStorage.getItem(BAG_KEY);
         if (!raw) { entries = []; return; }
         const parsed = JSON.parse(raw);
-        entries = Array.isArray(parsed)
-          ? parsed.filter((r) => r && Number.isSafeInteger(r.id) && Number.isSafeInteger(r.quantity) && r.quantity >= 1).slice(0, 50)
+        const clean = Array.isArray(parsed)
+          ? parsed.filter((r) => r && Number.isSafeInteger(r.id) && Number.isSafeInteger(r.quantity) && r.quantity >= 1 && cat.variantMap.has(r.id)).slice(0, 50)
           : [];
+        entries = clean;
+        if (!Array.isArray(parsed) || clean.length !== parsed.length) save();
       } catch (_) { entries = []; }
     }
 
@@ -5100,6 +5164,7 @@ runway-section.rw {
       const list = document.getElementById("bag-items");
       const totalEl = document.getElementById("bag-total");
       const exportBtn = document.getElementById("export-bag");
+      const cloudBtn = document.getElementById("saveCloudBag");
       if (!list || !totalEl || !exportBtn) return;
 
       list.textContent = "";
@@ -5110,6 +5175,7 @@ runway-section.rw {
         list.appendChild(p);
         totalEl.textContent = "";
         exportBtn.disabled = true;
+        if (cloudBtn) cloudBtn.disabled = true;
         return;
       }
 
@@ -5167,6 +5233,7 @@ runway-section.rw {
       list.appendChild(frag);
       totalEl.textContent = `Estimated shortlist total ${inr.format(subtotal)}`;
       exportBtn.disabled = false;
+      if (cloudBtn) cloudBtn.disabled = false;
     }
 
     function add(items) {
@@ -5241,7 +5308,7 @@ runway-section.rw {
       if (exportBtn) exportBtn.addEventListener("click", exportShortlist);
     }
 
-    return { init, add, renderDialog };
+    return { init, add, renderDialog, getEntries: () => entries.map((e) => ({ ...e })) };
   })();
 
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -7107,22 +7174,111 @@ runway-section.rw {
     renderOutlets();
   })();
 
-  // Direct Wholesale & Store Support Form
+  // Backend API helper & Direct Wholesale / Store Support Form
+  function getApiBase() {
+    const param = new URLSearchParams(window.location.search).get("api");
+    if (param) {
+      const cleaned = param.replace(/\/$/, "");
+      try { localStorage.setItem("blc-api-base", cleaned); } catch (_) {}
+      return cleaned;
+    }
+    try {
+      const saved = localStorage.getItem("blc-api-base");
+      if (saved) return saved.replace(/\/$/, "");
+    } catch (_) {}
+    return "";
+  }
+
   (() => {
     const form = document.getElementById("enquiryForm");
     const status = document.getElementById("enquiryStatus");
     if (!form) return;
-    form.addEventListener("submit", (e) => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const name = document.getElementById("eqName").value.trim();
       const phone = document.getElementById("eqPhone").value.trim();
       const outlet = document.getElementById("eqOutlet").value;
       const email = document.getElementById("eqEmail").value.trim();
-      const msg = document.getElementById("eqMsg").value.trim();
+      const message = document.getElementById("eqMsg").value.trim();
+      const btn = form.querySelector("button[type='submit']");
+      if (btn) btn.disabled = true;
+      status.style.color = "#49453f";
+      status.textContent = "Submitting enquiry to Bihari Lal Choudhary Desk...";
+
+      const base = getApiBase();
+      const canCallSameOrigin = !!base || (location.protocol.startsWith("http") && !location.hostname.endsWith("github.io"));
+      if (canCallSameOrigin) {
+        try {
+          const res = await fetch(`${base}/api/enquiries`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ name, phone, email, outlet, message })
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || "Unable to save enquiry.");
+          status.style.color = "#164830";
+          status.textContent = `Enquiry saved. Reference Code: ${data.refCode} (${data.outlet}). Our showroom team will contact you shortly.`;
+          form.reset();
+          if (btn) btn.disabled = false;
+          return;
+        } catch (err) {
+          if (err && err.message && err.message.startsWith("Please enter")) {
+            status.style.color = "#8c2220";
+            status.textContent = err.message;
+            if (btn) btn.disabled = false;
+            return;
+          }
+        }
+      }
+
       const subject = encodeURIComponent(`BLC Store Enquiry — ${outlet}`);
-      const body = encodeURIComponent(`Name: ${name}\nPhone: ${phone}\nEmail: ${email}\nOutlet: ${outlet}\n\nMessage:\n${msg}`);
+      const body = encodeURIComponent(`Name: ${name}\nPhone: ${phone}\nEmail: ${email}\nOutlet: ${outlet}\n\nMessage:\n${message}`);
       status.textContent = `Enquiry prepared for ${outlet}. Opening mail client or call +91 92341 98902 directly.`;
       window.location.href = `mailto:contactus@blcimpex.com?subject=${subject}&body=${body}`;
+      if (btn) btn.disabled = false;
+    });
+  })();
+
+  // Cloud Styling Bag Shortlist Persistence
+  (() => {
+    const saveBtn = document.getElementById("saveCloudBag");
+    const resultEl = document.getElementById("bagShareResult");
+    if (!saveBtn || !resultEl) return;
+
+    saveBtn.addEventListener("click", async () => {
+      const items = StylingBag.getEntries();
+      if (!items.length) return;
+      const customerName = (document.getElementById("bagCustName")?.value || "").trim();
+      const customerPhone = (document.getElementById("bagCustPhone")?.value || "").trim();
+      const preferredOutlet = document.getElementById("bagOutlet")?.value || "Shree Choudhary Emporium — Bank More";
+      const base = getApiBase();
+      const canCallSameOrigin = !!base || (location.protocol.startsWith("http") && !location.hostname.endsWith("github.io"));
+
+      if (!canCallSameOrigin) {
+        resultEl.style.color = "#5d5953";
+        resultEl.textContent = "Server shortlist sync requires running the BLC Node backend (npm start) or passing ?api=YOUR_BACKEND_URL.";
+        return;
+      }
+
+      saveBtn.disabled = true;
+      resultEl.style.color = "#49453f";
+      resultEl.textContent = "Saving shortlist to Bihari Lal Choudhary server...";
+      try {
+        const res = await fetch(`${base}/api/shortlists`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ items, customerName, customerPhone, preferredOutlet })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Could not save shortlist.");
+        resultEl.style.color = "#164830";
+        resultEl.textContent = `Saved Pickup Code: ${data.shareCode} — ${data.items.length} piece(s) for ${data.preferredOutlet}. Show this code at our store desk.`;
+      } catch (err) {
+        resultEl.style.color = "#8c2220";
+        resultEl.textContent = err.message || "Could not connect to BLC server.";
+      } finally {
+        saveBtn.disabled = false;
+      }
     });
   })();
 

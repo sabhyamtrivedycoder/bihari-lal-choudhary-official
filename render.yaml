@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: bihari-lal-choudhary-api
+    env: node
+    plan: free
+    buildCommand: "node -v"
+    startCommand: "node server.js"
+    healthCheckPath: "/api/health"
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: BLC_ADMIN_KEY
+        generateValue: true
+      - key: CORS_ORIGIN
+        value: https://sabhyamtrivedycoder.github.io
