@@ -3063,8 +3063,8 @@ runway-section.rw {
   max-width: 1380px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 1.3fr 1fr 1fr 1.1fr;
-  gap: 32px;
+  grid-template-columns: 1.2fr .85fr .85fr .9fr 1.05fr;
+  gap: 28px;
   padding-bottom: 40px;
   border-bottom: 1px solid rgba(241, 239, 236, 0.14);
 }
@@ -3079,18 +3079,81 @@ runway-section.rw {
   color: #ffffff;
 }
 .footer-col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-.footer-col a, .footer-col li { font-size: 13px; color: var(--blc-dark-mute); transition: color .2s; }
-.footer-col a:hover { color: #ffffff; }
+.footer-col a, .footer-col li, .footer-col button { font-size: 13px; color: var(--blc-dark-mute); transition: color .2s; text-align: left; }
+.footer-col a:hover, .footer-col button:hover { color: #ffffff; }
 .footer-bottom {
   max-width: 1380px;
   margin: 24px auto 0;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
+  align-items: center;
   gap: 12px;
   font-size: 12px;
   color: var(--blc-dark-mute);
 }
+.footer-legal-bar { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+.footer-legal-bar a:hover, .footer-legal-bar button:hover { color: #ffffff; }
+
+/* Cookie & Browser Storage Banner */
+.cookie-banner {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 900;
+  width: min(410px, calc(100vw - 24px));
+  background: #151413;
+  color: #f1efec;
+  border: 1px solid rgba(241, 239, 236, 0.18);
+  border-radius: 16px;
+  padding: 18px 20px;
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.cookie-banner[hidden] { display: none !important; }
+.cookie-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+.cookie-text {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #b7b3ad;
+}
+.cookie-text a { color: #ffffff; text-decoration: underline; text-underline-offset: 2px; }
+.cookie-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.cookie-btn {
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid rgba(241, 239, 236, 0.35);
+  background: transparent;
+  color: #f1efec;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.cookie-btn.primary {
+  background: var(--blc-red);
+  border-color: var(--blc-red);
+  color: #ffffff;
+}
+.cookie-btn:hover { background: #f1efec; color: #151413; }
+.cookie-btn.primary:hover { background: #930d15; color: #ffffff; }
 
 /* Responsive Breakpoints */
 @media (max-width: 1024px) {
@@ -3529,6 +3592,15 @@ runway-section.rw {
       </ul>
     </div>
     <div class="footer-col">
+      <h4>Legal &amp; Policies</h4>
+      <ul>
+        <li><a href="./privacy.html">Privacy Policy</a></li>
+        <li><a href="./terms.html">Terms &amp; Conditions</a></li>
+        <li><a href="./cookies.html">Cookie &amp; Storage Policy</a></li>
+        <li><button type="button" id="openCookiePrefs" style="background:none;border:0;padding:0;cursor:pointer;">Cookie Preferences</button></li>
+      </ul>
+    </div>
+    <div class="footer-col">
       <h4>Corporate Contact</h4>
       <ul>
         <li>2nd Floor, Shree Shyam Bhawan</li>
@@ -3540,9 +3612,25 @@ runway-section.rw {
   </div>
   <div class="footer-bottom">
     <span>© 2026 Bihari Lal Choudhary (Biharilal Choudhary Impex Pvt. Ltd.). All rights reserved.</span>
-    <span>Est. 1970 • Jharkhand</span>
+    <div class="footer-legal-bar">
+      <a href="./privacy.html">Privacy Policy</a>
+      <a href="./terms.html">Terms &amp; Conditions</a>
+      <a href="./cookies.html">Cookie Policy</a>
+      <span>Est. 1970 • Jharkhand</span>
+    </div>
   </div>
 </footer>
+
+<aside id="cookieBanner" class="cookie-banner" role="dialog" aria-label="Cookie and browser storage notice" hidden>
+  <div class="cookie-title">Cookies &amp; Browser Storage</div>
+  <p class="cookie-text">
+    We do not use advertising trackers. We use local browser storage only to save your Styling Bag shortlist across the Runway and 3D Rail. Read our <a href="./privacy.html">Privacy Policy</a>, <a href="./terms.html">Terms</a>, and <a href="./cookies.html">Cookie Policy</a>.
+  </p>
+  <div class="cookie-actions">
+    <button type="button" class="cookie-btn primary" id="cookieAcceptAll">Accept All</button>
+    <button type="button" class="cookie-btn" id="cookieEssential">Essential Only</button>
+  </div>
+</aside>
 
 <dialog id="bag-dialog" aria-labelledby="bag-dialog-title">
   <div class="bag-heading">
@@ -5663,6 +5751,34 @@ runway-section.rw {
     });
 
     renderOutlets();
+  })();
+
+  // Cookie & Browser Storage Consent Notice
+  (() => {
+    const CONSENT_KEY = "blc-cookie-consent-v1";
+    const banner = document.getElementById("cookieBanner");
+    const acceptBtn = document.getElementById("cookieAcceptAll");
+    const essentialBtn = document.getElementById("cookieEssential");
+    const prefsBtn = document.getElementById("openCookiePrefs");
+
+    function hasConsent() {
+      try { return !!localStorage.getItem(CONSENT_KEY); } catch (_) { return false; }
+    }
+    function setConsent(val) {
+      try { localStorage.setItem(CONSENT_KEY, val); } catch (_) {}
+      if (banner) banner.hidden = true;
+    }
+
+    if (banner && !hasConsent()) {
+      banner.hidden = false;
+    }
+    if (acceptBtn) acceptBtn.addEventListener("click", () => setConsent("all"));
+    if (essentialBtn) essentialBtn.addEventListener("click", () => setConsent("essential"));
+    if (prefsBtn && banner) {
+      prefsBtn.addEventListener("click", () => {
+        banner.hidden = false;
+      });
+    }
   })();
 })();
 </script>
