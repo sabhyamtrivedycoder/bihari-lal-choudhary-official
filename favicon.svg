@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -80 520 520" fill="none">
+  <!-- Left teal stitched patch -->
+  <path d="M 32 22 L 185 6 L 204 274 L 10 274 C 11 190 16 105 32 22 Z" fill="#045e84"/>
+  <!-- Left patch white dashed stitching -->
+  <path d="M 41 31 L 176 17" stroke="#ffffff" stroke-width="3.5" stroke-dasharray="6 6" stroke-linecap="square"/>
+  <path d="M 41 31 C 26 112 22 188 21 263 L 195 263" stroke="#ffffff" stroke-width="3.5" stroke-dasharray="6 6" stroke-linecap="square"/>
+  <!-- Bold white B -->
+  <text x="106" y="198" text-anchor="middle" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="136">B</text>
+
+  <!-- Right teal stitched patch -->
+  <path d="M 324 14 L 510 14 L 510 282 L 355 282 C 357 192 332 100 324 14 Z" fill="#045e84"/>
+  <!-- Right patch white dashed stitching -->
+  <path d="M 334 25 L 498 25 L 498 271 L 365 271" stroke="#ffffff" stroke-width="3.5" stroke-dasharray="6 6" stroke-linecap="square"/>
+  <!-- Bold white C -->
+  <text x="424" y="206" text-anchor="middle" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="136">C</text>
+
+  <!-- Center draped white fabric ribbon -->
+  <path d="M 185 6 L 324 14 C 332 100 357 192 355 282 C 354 294 348 302 340 302 L 206 302 C 213 288 214 260 209 216 C 202 152 190 76 185 6 Z" fill="#ffffff" stroke="#045e84" stroke-width="3"/>
+  <!-- Left dark fold curl shadow -->
+  <path d="M 185 6 C 192 78 204 156 211 224 C 215 264 212 294 203 302 C 194 302 189 286 189 258 C 189 210 194 128 185 6 Z" fill="#181715"/>
+  <!-- Bold black L on draped ribbon -->
+  <g transform="translate(268 148) rotate(-4)">
+    <path d="M -36 -54 L -12 -54 L -12 34 L 38 34 L 38 54 L -36 54 Z" fill="#181715"/>
+  </g>
+</svg>
